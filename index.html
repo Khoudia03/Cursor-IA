@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Composant de Tarification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .pricing-card {
+            width: 300px;
+            margin: 15px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            text-align: left;
+            border-radius: 8px;
+        }
+
+        .title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 0;
+            color: #333;
+        }
+
+        .price {
+            font-size: 18px;
+            color: #4CAF50;
+            margin: 15px 0;
+        }
+
+        .features {
+            list-style: none;
+            padding-left: 0;
+            margin: 20px 0;
+        }
+
+        .features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .btn {
+            background: #2196F3;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background: #0b7dda;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1000px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="pricing-container">
+        <!-- Les cartes seront générées par JavaScript -->
+    </div>
+
+    <script>
+        // Fonction pour créer un composant de carte de tarification
+        function createPricingCard(title, price, features) {
+            // Créer l'élément de carte
+            const card = document.createElement('div');
+            card.className = 'pricing-card';
+            
+            // Créer le titre
+            const titleElement = document.createElement('h2');
+            titleElement.className = 'title';
+            titleElement.textContent = title;
+            
+            // Créer le prix
+            const priceElement = document.createElement('p');
+            priceElement.className = 'price';
+            priceElement.textContent = price;
+            
+            // Créer la liste des fonctionnalités
+            const featuresList = document.createElement('ul');
+            featuresList.className = 'features';
+            
+            // Ajouter chaque fonctionnalité à la liste
+            features.forEach(feature => {
+                const featureItem = document.createElement('li');
+                featureItem.textContent = feature;
+                featuresList.appendChild(featureItem);
+            });
+            
+            // Créer le bouton
+            const button = document.createElement('button');
+            button.className = 'btn';
+            button.textContent = 'Démarrer l\'essai';
+            
+            // Ajouter tous les éléments à la carte
+            card.appendChild(titleElement);
+            card.appendChild(priceElement);
+            card.appendChild(featuresList);
+            card.appendChild(button);
+            
+            return card;
+        }
+
+        // Données pour les cartes de tarification
+        const pricingPlans = [
+            {
+                title: 'Plan Basique',
+                price: '9,99 $/mois',
+                features: [
+                    '1 Go de stockage',
+                    'Support de base',
+                    'Toutes les fonctionnalités principales'
+                ]
+            },
+            {
+                title: 'Plan Standard',
+                price: '19,99 $/mois',
+                features: [
+                    '10 Go de stockage',
+                    'Support prioritaire',
+                    'Toutes les fonctionnalités principales',
+                    'Accès à la communauté'
+                ]
+            },
+            {
+                title: 'Plan Premium',
+                price: '29,99 $/mois',
+                features: [
+                    'Stockage illimité',
+                    'Support 24/7',
+                    'Toutes les fonctionnalités',
+                    'Accès à la communauté',
+                    'Accès anticipé aux nouvelles fonctionnalités'
+                ]
+            }
+        ];
+
+        // Conteneur pour les cartes
+        const container = document.getElementById('pricing-container');
+        
+        // Générer et ajouter les cartes au conteneur
+        pricingPlans.forEach(plan => {
+            const card = createPricingCard(plan.title, plan.price, plan.features);
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>
